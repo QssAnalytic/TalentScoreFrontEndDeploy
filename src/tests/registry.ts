@@ -19,9 +19,9 @@ export const TESTS: TestInfo[] = [
 		title: 'İlkin Profil və talant qiymətləndirmə testi',
 		short: 'Talant testi',
 		path: '/profile/tests/talent',
-		measures: 'Təhsil, dil bilikləri, xüsusi bacarıqlar, idman, iş təcrübəsi və proqram bilikləri üzrə yaşıdlarınızla müqayisədə yeriniz.',
+		measures: 'Təhsil, dil bilikləri, iş təcrübəsi, rəqəmsal bacarıqlar, sertifikatlar, yaradıcılıq və idman üzrə yaşıdlarınızla müqayisədə yeriniz.',
 		minutes: '10–15 dəq',
-		questions: '6 mərhələ'
+		questions: '7 mərhələ'
 	},
 	{
 		id: 'iq',
@@ -79,10 +79,10 @@ export function talentLabel(text: string) {
 	const map: Record<string, string> = {
 		Education: 'Təhsil',
 		'Language skills': 'Dil bilikləri',
-		'Special talent': 'Xüsusi bacarıqlar',
+		'Special talent': 'Yaradıcılıq və nailiyyətlər',
 		'Sport skills': 'İdman',
 		'Work experience': 'İş təcrübəsi',
-		'Program skills': 'Proqram bilikləri'
+		'Program skills': 'Rəqəmsal bacarıqlar'
 	}
 	return map[text] || text
 }

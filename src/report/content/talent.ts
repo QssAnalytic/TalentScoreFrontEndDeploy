@@ -264,8 +264,8 @@ export const TALENT_AREAS: Record<TalentArea, TalentAreaContent> = {
 	// ---------------------------------------------------------------- Xüsusi bacarıqlar
 	special: {
 		id: 'special',
-		name: 'Xüsusi bacarıqlar',
-		what: 'Xüsusi bacarıqlar sahəsi yaradıcı istedadlarınızı — rəsm, musiqi, rəqs və yazıçılıq kimi fəaliyyətləri qiymətləndirir. Burada həm bu işlə hansı səviyyədə (həvəskar və ya peşəkar) məşğul olduğunuz, həm də müsabiqə, sərgi, konsert və ya nəşr kimi nailiyyətləriniz nəzərə alınır.',
+		name: 'Yaradıcılıq və nailiyyətlər',
+		what: 'Yaradıcılıq və nailiyyətlər sahəsi yaradıcı istedadlarınızı — rəsm, musiqi, rəqs, yazıçılıq, fotoqrafiya, video, aktyorluq, ictimai çıxış və könüllülük kimi fəaliyyətləri qiymətləndirir. Burada həm bu işlə hansı səviyyədə (həvəskar və ya peşəkar) məşğul olduğunuz, həm də müsabiqə, sərgi, konsert və ya nəşr kimi nailiyyətləriniz nəzərə alınır.',
 		how: 'Peşəkar səviyyədə fəaliyyət həvəskar məşğuliyyətdən, rəsmi nailiyyətlər (müsabiqə mükafatları, sərgilər, çıxışlar, nəşr olunmuş əsərlər) isə sadəcə məşğuliyyətdən daha yüksək qiymətləndirilir; bir neçə sahədə bacarıq balı əlavə artırır. Nəticə yaşıdlarınızla müqayisədə persentil kimi hesablanır: məsələn, 16 yaşlı gəncin şəhər müsabiqəsindəki qələbəsi öz yaş qrupunda böyük nailiyyət sayılır.',
 		why: 'Yaradıcı fəaliyyət təxəyyülü, səbri, intizamı və özünüifadə bacarığını göstərir — bunlar dizayn, marketinq, media və təhsil kimi sahələrdə birbaşa, digər peşələrdə isə dolayısı ilə dəyərlidir. Bir çox universitet və təqaüd proqramı da namizədi seçərkən akademik nəticələrdən kənar istedadlara və portfelə baxır.',
 		levels: {
@@ -648,8 +648,8 @@ export const TALENT_AREAS: Record<TalentArea, TalentAreaContent> = {
 	// ---------------------------------------------------------------- Proqram bilikləri
 	program: {
 		id: 'program',
-		name: 'Proqram bilikləri',
-		what: 'Proqram bilikləri sahəsi rəqəmsal bacarıqlarınızı qiymətləndirir: MS Office (Word, Excel, PowerPoint və s.), proqramlaşdırma dilləri, dizayn proqramları və sahəyə xas digər proqramlar. Hər biri üzrə səviyyəniz — ilkin, orta, irəli, proqramlaşdırmada isə Junior, Middle və ya Senior — nəzərə alınır.',
+		name: 'Rəqəmsal bacarıqlar',
+		what: 'Rəqəmsal bacarıqlar sahəsi ofis proqramlarını, data və analitika alətlərini, proqramlaşdırma dillərini, dizayn proqramlarını və süni intellekt alətlərini qiymətləndirir. Hər biri üzrə səviyyəniz — ilkin, orta və ya irəli — və İT sertifikatlarınız nəzərə alınır.',
 		how: 'Proqramlaşdırma və peşəkar dizayn alətləri kimi daha mürəkkəb bacarıqlar, eləcə də yüksək səviyyə (irəli, Senior) balı daha çox artırır, bir neçə növ proqram bilmək isə profili genişləndirir. Məsələn, Excel-i irəli səviyyədə bilmək ilkin səviyyədən, Middle səviyyəli proqramlaşdırma bilikləri isə yalnız ofis proqramlarından xeyli yüksək qiymətləndirilir. Nəticə yaşıdlarınızla müqayisədə persentil kimi hesablanır.',
 		why: 'Bu gün demək olar ki, bütün peşələr rəqəmsal alətlərə söykənir: mühasib Excel, dizayner qrafik redaktorlar, analitik SQL və Python, mühəndis CAD proqramları ilə işləyir. İşəgötürənlər proqram biliklərini birbaşa məhsuldarlıq göstəricisi kimi qəbul edir, proqramlaşdırma isə əmək bazarında ən çox tələb olunan və yaxşı ödənilən bacarıqlardandır.',
 		levels: {

@@ -229,48 +229,6 @@ const Dashboard = () => {
 					</ol>
 				</section>
 
-				<section className="flex flex-col gap-4">
-					<h2 className="font-manrope text-xl font-bold text-qss-primary">Testlər</h2>
-					<div className="grid gap-5 md:grid-cols-2">
-						{TESTS.map(t => (
-							<div key={t.id} className="rounded-2xl bg-white border border-qss-border shadow-sm p-6 flex flex-col gap-4">
-								<div className="flex items-start justify-between gap-4">
-									<div className="flex items-center gap-3">
-										<span className="w-9 h-9 rounded-xl grid place-items-center bg-qss-transbg text-qss-alternative font-bold tabular-nums">{t.number}</span>
-										<h3 className="font-manrope text-lg font-bold text-qss-primary leading-snug">{t.title}</h3>
-									</div>
-									{done[t.id] ? (
-										<span className="shrink-0 flex items-center gap-1 text-xs font-semibold text-qss-alternative bg-qss-transbg rounded-full px-3 py-1">
-											<IconCheck /> Tamamlanıb
-										</span>
-									) : started[t.id] ? (
-										<span className="shrink-0 text-xs font-semibold text-[#8A4B00] bg-[#FFF4E5] rounded-full px-3 py-1">Davam edir</span>
-									) : (
-										<span className="shrink-0 text-xs font-semibold text-qss-inputText bg-qss-input rounded-full px-3 py-1">Başlanmayıb</span>
-									)}
-								</div>
-								<p className="text-sm text-qss-inputText leading-relaxed">{t.measures}</p>
-								<div className="flex items-center gap-4 text-xs text-qss-inputText">
-									<span className="flex items-center gap-1">
-										<IconClock /> {t.minutes}
-									</span>
-									<span>{t.questions}</span>
-								</div>
-								<div className="flex items-center justify-between gap-4 mt-auto pt-2">
-									<span className="text-sm font-semibold text-qss-primary">{summary[t.id]}</span>
-									<Link
-										to={t.path}
-										className={`flex items-center gap-2 text-[14px] py-[9px] px-[22px] rounded-[25px] ${done[t.id] ? 'border border-qss-secondary text-qss-secondary hover:bg-qss-secondary hover:text-white' : 'bg-qss-secondary text-white hover:bg-qss-alternative'} transition-colors`}
-									>
-										{done[t.id] ? 'Nəticəyə bax' : started[t.id] ? 'Davam et' : 'Testə başla'}
-										<IconArrow />
-									</Link>
-								</div>
-							</div>
-						))}
-					</div>
-				</section>
-
 				<section className="grid gap-5 md:grid-cols-2">
 					<Link to="/profile/cv" className="rounded-2xl bg-white border border-qss-border shadow-sm p-6 flex items-center justify-between gap-4 hover:border-qss-secondary transition-colors">
 						<span>

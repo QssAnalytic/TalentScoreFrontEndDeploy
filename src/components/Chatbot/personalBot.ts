@@ -108,11 +108,11 @@ export function personalReply(input: string, c: BotContext): string {
 	if (has(t, /təhsil|tehsil/)) return talentArea(c, 'education', 'Təhsil')
 	if (has(t, /\bdil|ingilis|rus dili|ielts|toefl/)) return talentArea(c, 'language', 'Dil bilikləri')
 	if (has(t, /idman|sport/)) return talentArea(c, 'sport', 'İdman')
-	if (has(t, /proqram|kompüter|excel|python/)) return talentArea(c, 'program', 'Proqram bilikləri')
+	if (has(t, /proqram|kompüter|excel|python/)) return talentArea(c, 'program', 'Rəqəmsal bacarıqlar')
 	if (has(t, /iş təcrübə|is tecrube|təcrübəm|staj/)) return talentArea(c, 'work', 'İş təcrübəsi')
 	if (has(t, /bacarıq|bacariq|xüsusi|talant/)) {
 		const d = r.talent?.data
-		if (!d) return talentArea(c, 'special', 'Xüsusi bacarıqlar')
+		if (!d) return talentArea(c, 'special', 'Yaradıcılıq və nailiyyətlər')
 		return `Talant balların: ${Object.values(d).map(v => `${talentLabel(v.text)} ${talentPercent(v.score)}%`).join(', ')}.`
 	}
 	if (has(t, /\bcv\b|rezyume|resume/)) return c.talentDone ? 'CV-n talant testindəki cavablarından avtomatik hazırlanıb: təhsil, iş, bacarıqlar, dillər. 3 şablon var, PDF kimi yükləyə bilərsən. Bölmələri redaktə etmək olar.' : 'CV bölməsi talant testindən sonra açılır — cavablarından avtomatik CV hazırlanır.'

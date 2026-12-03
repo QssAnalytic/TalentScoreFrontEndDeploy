@@ -1,40 +1,25 @@
 import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import GetStage from 'services/GetStage'
-import useAuth from 'hooks/useAuth'
 import Stage from 'components/Stage'
 import PopUp from 'components/PopUp'
 import { useTestStatus } from 'components/AppShell/AppShell'
 import { IconArrow, IconCheck } from 'components/AppShell/icons'
 import TestHeader from './components/TestHeader'
+import TalentRun from './talent2/TalentRun'
 import { talentPercent } from 'tests/store'
 import { talentLabel } from 'tests/registry'
 import ShareButton from 'share/ShareButton'
 import { TalentShareCard } from 'share/cards'
 
-const stageList = [
-	['Təhsil', 'Məşğuliyyət, təhsil səviyyəsi, universitet, olimpiadalar'],
-	['Dil bilikləri', 'Bildiyiniz dillər və səviyyələr'],
-	['Xüsusi bacarıqlar', 'Yaradıcı və digər bacarıqlar, nailiyyətlər'],
-	['İdman', 'İdman növləri və peşəkar nəticələr'],
-	['İş təcrübəsi', 'İş yerləri, vəzifələr, müddət'],
-	['Proqram bilikləri', 'Ofis, dizayn proqramları, proqramlaşdırma']
-]
-
 // Intro / result page for test 1.
 export const TalentTest = () => {
-	const { accessToken } = useAuth()
-	const { useGetStageQuery } = GetStage(accessToken || '')
-	const { data } = useGetStageQuery()
 	const { done, results } = useTestStatus()
-	const first = data?.[0]
-	const firstChild = first?.stage_children?.[0]
 	const scores = results.talent?.data
 
 	return (
 		<div className="px-6 py-10 lg:px-12">
 			<div className="max-w-[1120px] mx-auto flex flex-col gap-8">
-				<TestHeader number={1} title="İlkin Profil və talant qiymətləndirmə testi" subtitle="Təhsiliniz, bacarıqlarınız və təcrübəniz yaşıdlarınızla müqayisə olunur. Nəticədə pulsuz talant hesabatı alırsınız və CV bölməsi açılır." />
+				<TestHeader number={1} title="İlkin profil və talant qiymətləndirmə testi" compact={!done.talent} subtitle={done.talent ? 'Təhsiliniz, bacarıqlarınız və təcrübəniz yaşıdlarınızla müqayisə olunur.' : undefined} />
 
 				{done.talent ? (
 					<div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
@@ -78,38 +63,7 @@ export const TalentTest = () => {
 						</div>
 					</div>
 				) : (
-					<div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
-						<div className="rounded-2xl bg-white border border-qss-border shadow-sm p-7 flex flex-col gap-5">
-							<ol className="grid sm:grid-cols-2 gap-4">
-								{stageList.map(([t, d], i) => (
-									<li key={t} className="flex gap-3">
-										<span className="w-7 h-7 shrink-0 rounded-full grid place-items-center bg-qss-transbg text-qss-alternative text-sm font-bold tabular-nums">{i + 1}</span>
-										<span>
-											<span className="block font-semibold text-qss-primary text-sm">{t}</span>
-											<span className="text-xs text-qss-inputText">{d}</span>
-										</span>
-									</li>
-								))}
-							</ol>
-							{first && firstChild ? (
-								<Link
-									to={`/profile/stages/${first.slug}/${firstChild.slug}`}
-									state={{ stageName: first.stage_name, subStageName: firstChild.stage_name }}
-									className="self-start flex items-center gap-2 text-[15px] text-white py-[12px] px-[30px] rounded-[25px] bg-gradient-to-t from-qss-gradientBottom to-qss-gradientTop"
-								>
-									Testə başla <IconArrow />
-								</Link>
-							) : (
-								<p className="text-sm text-qss-inputText">Mərhələlər yüklənir…</p>
-							)}
-						</div>
-						<div className="rounded-2xl bg-qss-transbg p-7 flex flex-col gap-3 text-sm text-qss-inputText leading-relaxed">
-							<p className="font-semibold text-qss-primary text-base">Nə alacaqsınız</p>
-							<p>Ümumi və yaş qrupunuz üzrə persentiliniz, 6 sahə üzrə ballar və şərh.</p>
-							<p>Cavablarınızdan avtomatik hazırlanan CV — bir neçə şablonla.</p>
-							<p>Talant sertifikatı və paylaşıla bilən nəticə kartı.</p>
-						</div>
-					</div>
+					<TalentRun />
 				)}
 			</div>
 		</div>

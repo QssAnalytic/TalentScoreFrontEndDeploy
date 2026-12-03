@@ -341,6 +341,26 @@ export async function handle(method: string, url: string, rawBody: Json): Promis
     saveDb()
     return ok(db.report)
   }
+  if (path === 'user/talent-score-v2/' && m === 'POST') {
+    const b = parseBody(rawBody)
+    db.stageForm = []
+    db.report = { data: JSON.parse(JSON.stringify(SAMPLE_SCORES)), report_key: 'TS-' + Math.random().toString(36).slice(2, 10).toUpperCase(), answers: b.answers }
+    user.report_test = true
+    saveDb()
+    return ok(db.report)
+  }
+  if (path === 'user/cv-extract/' && m === 'POST') {
+    // Demo: a fixed sample of what the server reads from a CV.
+    return ok({
+      source: 'keywords',
+      answers: {
+        education: { level: 'Magistratura', degrees: [{ level: 'Bakalavr', country: 'Azərbaycan', university: 'Bakı Dövlət Universiteti (BDU)', start: '2016-09', end: '2020-06' }, { level: 'Magistratura', country: 'Azərbaycan', university: 'ADA Universiteti', start: '2020-09', end: '2022-06' }] },
+        languages: { items: [{ lang: 'İngilis dili', level: 'C1', cert: 'IELTS' }, { lang: 'Rus dili', level: 'B2' }] },
+        work: { has: 'Bəli', jobs: [{ company: 'Kapital Bank', position: 'Data analitik', industry: 'Bank və maliyyə', type: 'Tam ştat', seniority: 'Mütəxəssis', start: '2022-03', current: true }] },
+        digital: { office: { Excel: '', PowerPoint: '' }, data: { SQL: '', 'Power BI': '' }, programming: { Python: '' } }
+      }
+    })
+  }
   if (path === 'user/upload-report/' && m === 'POST') {
     const b = parseBody(rawBody)
     addFile('REPORT', b.report_file || '')

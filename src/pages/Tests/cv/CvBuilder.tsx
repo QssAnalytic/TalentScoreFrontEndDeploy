@@ -42,7 +42,57 @@ const ans = (v: any) => (typeof v === 'string' ? v : v?.answer || '')
 const period = (start?: string, end?: string, present = 'hazırda') => [start, end && end !== 'currently working' ? end : start ? present : ''].filter(Boolean).join(' – ')
 
 // Builds a first draft from the talent-test answers (stored locally or fetched from the backend).
+// Talent test v2 answers (grouped questionnaire) -> CV draft.
+function draftFromV2(user: any, results: any, a: any): Cv {
+	const experience: Entry[] = (a.work?.jobs || []).map((j: any) => ({
+		title: j.position || '',
+		org: j.company || '',
+		period: period(j.start, j.current ? '' : j.end),
+		details: [j.seniority, j.industry, j.achievement].filter(Boolean).join(' · ')
+	}))
+	const education: Entry[] = (a.education?.degrees || []).map((d: any) => ({
+		title: [d.level, d.major].filter(Boolean).join(' — '),
+		org: [d.university, d.country].filter(Boolean).join(', '),
+		period: period(d.start, d.current ? '' : d.end),
+		details: d.gpa ? `GPA ${d.gpa}${d.gpaScale ? ' / ' + d.gpaScale : ''}` : ''
+	}))
+	const dig = a.digital || {}
+	const skills: string[] = ['office', 'data', 'programming', 'design', 'ai'].flatMap(g => Object.entries(dig[g] || {}).map(([t, l]) => [t, l].filter(Boolean).join(' — ')))
+	;(dig.other || []).forEach((o: any) => o.name && skills.push([o.name, o.level].filter(Boolean).join(' — ')))
+	;(a.creative?.items || []).forEach((c: any) => skills.push([c.skill, c.level].filter(Boolean).join(' — ')))
+	const languages: string[] = (a.languages?.items || []).map((l: any) => [l.lang, l.level, l.cert && l.cert !== 'Yoxdur' ? [l.cert, l.certScore].filter(Boolean).join(' ') : ''].filter(Boolean).join(' — '))
+	const achievements: string[] = []
+	;(a.certs?.items || []).forEach((c: any) => c.name && achievements.push([c.name, c.issuer, c.year].filter(Boolean).join(', ')))
+	if (a.education?.olympiad === 'Bəli') (a.education.olympiads || []).forEach((o: any) => achievements.push([o.subject && `${o.subject} olimpiadası`, o.round, o.place && `${o.place}-ci yer`].filter(Boolean).join(', ')))
+	;(a.sport?.items || []).filter((s: any) => s.level === 'Peşəkar' && s.comp).forEach((s: any) => achievements.push([s.sport, s.comp, s.place && `${s.place}-ci yer`].filter(Boolean).join(', ')))
+	if (results.iq) achievements.push(`Talent Score IQ testi: ${results.iq.iq} (${results.iq.band}), sertifikat ${results.iq.certificateId}`)
+	const title = experience[0]?.title || (education[education.length - 1]?.title.split(' — ')[1] ?? '') || ''
+	const mbti = results.mbti ? MBTI_TYPES[results.mbti.code] : undefined
+	const summary = [
+		title ? `${title} istiqamətində inkişaf edən mütəxəssis.` : 'Məqsədyönlü və öyrənməyə açıq mütəxəssis.',
+		experience.length ? `${experience.length} iş yerində təcrübə qazanmışam.` : '',
+		languages.length ? `${languages.length} xarici dildə ünsiyyət qururam.` : '',
+		mbti ? `Güclü tərəflərim: ${mbti.strengths.slice(0, 2).join(', ').toLowerCase()}.` : ''
+	]
+	return {
+		name: `${user?.first_name || ''} ${user?.last_name || ''}`.trim(),
+		title,
+		email: user?.email || '',
+		phone: user?.phone || '',
+		city: user?.city || '',
+		link: '',
+		summary: summary.filter(Boolean).join(' '),
+		experience,
+		education,
+		skills: skills.filter(Boolean),
+		languages: languages.filter(Boolean),
+		achievements: achievements.filter(Boolean)
+	}
+}
+
 export async function draftCv(user: any, results: any): Promise<Cv> {
+	const v2 = results.talent?.answers
+	if (v2 && !Array.isArray(v2) && v2.version === 2) return draftFromV2(user, results, v2)
 	const stages: any[] = results.talent?.answers || []
 	const st = (name: string) => stages.find(s => s?.name === name)?.formData
 	let edu = st('orta-texniki-ve-ali-tehsil-suallari')?.education
@@ -51,6 +101,7 @@ export async function draftCv(user: any, results: any): Promise<Cv> {
 	if (!edu || !work || !programs) {
 		try {
 			const { data } = await axiosPrivateInstance.get('user/get-cv-info/')
+			if (data?.general_questions?.version === 2) return draftFromV2(user, results, data.general_questions.answers || {})
 			edu = edu || data?.secondary_education_questions?.formData?.education
 			work = work || data?.work_experience_questions?.formData?.experiences
 			programs = programs || data?.program_questions?.formData?.programSkills
