@@ -4,6 +4,7 @@ import LoginRegisterPasswordInput from "pages/Auth/components/LoginRegisterPassw
 import LoginRegisterSelect from "pages/Auth/components/LoginRegisterSelect";
 import TalentScore from 'assets/logo-second.svg'
 import { Link, useNavigate } from 'react-router-dom'
+import GoogleAuthButton from "pages/Auth/components/GoogleAuthButton";
 import { useForm, SubmitHandler } from 'react-hook-form'
 import * as Yup from 'yup'
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -152,6 +153,7 @@ const RegisterSection = () => {
             </div>
 
             <div className=" gap-5 flex flex-col w-full">
+                <GoogleAuthButton mode="signup" dividerPosition="bottom" />
                 <form className="flex flex-col gap-1 overflow-auto w-9/12 h-[500px]" onSubmit={handleSubmit(onSubmit)}>
                     <div className="px-2 flex flex-col gap-7 overflow-auto w-full h-[500px]">
                         <div className="flex items-center gap-4">

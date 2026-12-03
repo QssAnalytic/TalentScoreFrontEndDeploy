@@ -13,6 +13,7 @@ import axios from "axios";
 import useAuth from '../../../../hooks/useAuth.js'
 import useAxiosPrivate from 'hooks/useAxiosPrivate'
 import axiosInstance from "axioss/index.js";
+import GoogleAuthButton from "pages/Auth/components/GoogleAuthButton";
 
 // import { toast } from "react-toastify";
 
@@ -119,6 +120,7 @@ const LoginSection = () => {
                         Email or password is incorrect
                     </p>
                 }
+                <GoogleAuthButton mode="signin" />
                 <p className="w-full text-end text-qss-primary font-normal cursor-pointer">Şifrənizi unutmusunuz?</p>
                 <p className="text-center w-[405px]"> Hesabınız yoxdur? <Link to={{pathname:'/register'}} className='text-qss-primary'>Create an account</Link></p>
                 <Link to="/demo" className="w-full rounded-3xl p-3 text-center border border-qss-secondary text-qss-secondary hover:bg-qss-secondary hover:text-white transition duration-300">Şifrəsiz daxil ol — demo hesab</Link>
