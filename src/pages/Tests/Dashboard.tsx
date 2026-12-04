@@ -11,6 +11,7 @@ import { ENNEA_TYPES } from 'tests/enneagram/data'
 import { BIG5_DOMAINS } from 'tests/big5/data'
 import { useCareer } from 'jobs/store'
 import { viewingAs } from 'demo/viewAs'
+import Journey from './Journey'
 
 export async function uploadProfilePhoto(email: string, file: File) {
 	const dataUrl = await imageToDataUrl(file)
@@ -26,38 +27,6 @@ export async function uploadProfilePhoto(email: string, file: File) {
 	return dataUrl
 }
 
-
-type StepStatus = 'done' | 'progress' | 'todo' | 'locked'
-const STATUS_LABEL: Record<StepStatus, string> = { done: 'Tamamlanıb', progress: 'Davam edir', todo: 'Başlanmayıb', locked: 'Kilidli' }
-
-const StatusIcon = ({ status, small }: { status: StepStatus; small?: boolean }) => {
-	const size = small ? 'w-5 h-5' : 'w-7 h-7'
-	const icon = small ? 12 : 15
-	const style: Record<StepStatus, string> = {
-		done: 'bg-[#12B886] text-white',
-		progress: 'bg-[#FFF4DB] text-[#D98A00] border-[1.5px] border-[#F59F00]',
-		todo: 'bg-white text-[#8B93A1] border-[1.5px] border-dashed border-[#AEB5C1]',
-		locked: 'bg-[#F3F4F6] text-[#9AA1AC]'
-	}
-	const paths: Record<StepStatus, JSX.Element> = {
-		done: <path d="M5 12l5 5L20 7" />,
-		progress: <path d="M9 6v12M15 6v12" />,
-		todo: <path d="M8 5.5v13l11-6.5z" />,
-		locked: (
-			<>
-				<rect x="5" y="11" width="14" height="9" rx="2" />
-				<path d="M8 11V8a4 4 0 0 1 8 0v3" />
-			</>
-		)
-	}
-	return (
-		<span className={`${size} shrink-0 rounded-full grid place-items-center box-border ${style[status]}`} role="img" aria-label={STATUS_LABEL[status]}>
-			<svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-				{paths[status]}
-			</svg>
-		</span>
-	)
-}
 
 const genderAz = (g?: string) => (g === 'Male' ? 'Kişi' : g === 'Female' ? 'Qadın' : '')
 
@@ -78,32 +47,6 @@ const Dashboard = () => {
 		big5: results.big5 ? `Ən yüksək: ${BIG5_DOMAINS[(['O', 'C', 'E', 'A'] as const).reduce((a, b) => (results.big5!.domains[b] > results.big5!.domains[a] ? b : a))].name}` : '',
 		riasec: results.riasec ? `Kod ${results.riasec.code}` : ''
 	}
-	// The chain: six tests, then the career steps they unlock.
-	const chain = [
-		...TESTS.map(t => ({ id: t.id, label: t.short, to: t.path, done: done[t.id], badge: !!career.badges[t.id] })),
-		{ id: 'profile', label: 'Karyera profili', to: '/profile/jobs/profile', done: !!career.profile, badge: false },
-		{ id: 'jobs', label: 'İlk müraciət', to: '/profile/jobs', done: career.applications.length > 0, badge: false },
-		{ id: 'auto', label: 'Avto-müraciət', to: '/profile/jobs/auto', done: !!career.subscription?.active, badge: false }
-	]
-	const nextIdx = chain.findIndex(c => !c.done)
-	const steps = chain.map((c, i) => {
-		const test = TESTS.find(t => t.id === c.id)
-		const prog = (results.progress || {})[c.id]
-		const answered = prog?.answers ? Object.keys(prog.answers).length : 0
-		const total = test ? parseInt(test.questions, 10) || 0 : 0
-		const isCareer = !test
-		const status: StepStatus = c.done
-			? 'done'
-			: test && started[c.id]
-			? 'progress'
-			: isCareer && i > TESTS.length && !chain[i - 1].done
-			? 'locked'
-			: 'todo'
-		const pct = status === 'progress' && total ? Math.min(100, Math.round((answered / total) * 100)) : status === 'progress' ? 30 : 0
-		return { ...c, status, answered, total, pct }
-	})
-	const doneCount = steps.filter(s => s.status === 'done').length
-
 	const onPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
 		const f = e.target.files?.[0]
 		if (!f) return
@@ -162,91 +105,7 @@ const Dashboard = () => {
 					</Link>
 				</section>
 
-				<section className="rounded-2xl bg-white border border-[#E5E7EB] p-6 flex flex-col gap-5 font-manrope text-[#111]" aria-label="Test zənciri">
-					<div className="flex flex-wrap items-end justify-between gap-4">
-						<p className="flex items-baseline gap-2">
-							<span className="text-[44px] font-extrabold leading-none tabular-nums">{doneCount}</span>
-							<span className="text-lg font-medium text-[#8B93A1]">/ {steps.length} tamamlandı</span>
-						</p>
-						<ul className="flex flex-wrap gap-4 text-[13px] text-[#4B5563]">
-							{(['done', 'progress', 'todo', 'locked'] as const).map(k => (
-								<li key={k} className="flex items-center gap-1.5">
-									<StatusIcon status={k} small />
-									{STATUS_LABEL[k]}
-								</li>
-							))}
-						</ul>
-					</div>
-					<div className="flex gap-1.5" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={doneCount} aria-label={`${steps.length} addımdan ${doneCount}-i tamamlandı`}>
-						{steps.map(s => (
-							<span
-								key={s.id}
-								className="flex-1 h-2 rounded-full"
-								style={{
-									background:
-										s.status === 'done'
-											? '#12B886'
-											: s.status === 'progress'
-											? `linear-gradient(90deg, #F59F00 ${s.pct}%, #FAD999 ${s.pct}%)`
-											: '#D5D9E0'
-								}}
-							/>
-						))}
-					</div>
-					<ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-						{steps.map(s => {
-							const body = (
-								<>
-									<span className="flex items-center gap-3">
-										<StatusIcon status={s.status} />
-										<span className={`text-[17px] font-bold leading-snug ${s.status === 'locked' ? 'text-[#9AA1AC]' : 'text-[#111]'}`}>{s.label}</span>
-									</span>
-									{s.status === 'progress' && s.total > 0 && (
-										<span className="flex items-center gap-2">
-											<span className="flex-1 h-[5px] rounded-full bg-[#FAD999] overflow-hidden">
-												<span className="block h-full rounded-full bg-[#F59F00]" style={{ width: `${s.pct}%` }} />
-											</span>
-											<span className="text-xs font-semibold text-[#B26B00] tabular-nums">
-												{s.answered}/{s.total}
-											</span>
-										</span>
-									)}
-								</>
-							)
-							const cls = `min-h-[64px] rounded-[14px] border bg-white p-4 flex flex-col justify-center gap-2.5 ${
-								s.status === 'progress' ? 'border-[#F59F00]' : 'border-[#E5E7EB]'
-							}`
-							return (
-								<li key={s.id}>
-									{s.status === 'locked' ? (
-										<div className={`${cls} h-full`} aria-disabled="true">{body}</div>
-									) : (
-										<Link to={s.to} className={`${cls} h-full transition-colors hover:border-[#12B886]`}>{body}</Link>
-									)}
-								</li>
-							)
-						})}
-					</ol>
-				</section>
-
-				<section className="grid gap-5 md:grid-cols-2">
-					<Link to="/profile/cv" className="rounded-2xl bg-white border border-qss-border shadow-sm p-6 flex items-center justify-between gap-4 hover:border-qss-secondary transition-colors">
-						<span>
-							<span className="block font-manrope text-lg font-bold text-qss-primary">CV</span>
-							<span className="text-sm text-qss-inputText">
-								{done.talent ? 'Cavablarınızdan hazırlanmış CV — bir neçə şablonla yükləyin' : 'Talant testini tamamladıqdan sonra açılır'}
-							</span>
-						</span>
-						{done.talent ? <IconArrow /> : <IconLock />}
-					</Link>
-					<Link to="/profile/certificates" className="rounded-2xl bg-white border border-qss-border shadow-sm p-6 flex items-center justify-between gap-4 hover:border-qss-secondary transition-colors">
-						<span>
-							<span className="block font-manrope text-lg font-bold text-qss-primary">Sertifikatlar</span>
-							<span className="text-sm text-qss-inputText">IQ və talant sertifikatlarınız, paylaşmağa hazır</span>
-						</span>
-						<IconArrow />
-					</Link>
-				</section>
+				<Journey user={user} results={results} done={done} started={started} career={career} />
 			</div>
 		</div>
 	)

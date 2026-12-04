@@ -26,6 +26,7 @@ import IqTest from 'pages/Tests/iq/IqTest';
 import MbtiTest from 'pages/Tests/mbti/MbtiTest';
 import EnneaTest from 'pages/Tests/enneagram/EnneaTest';
 import FullReport from 'pages/Tests/FullReport';
+import Recommendations from 'pages/Tests/Recommendations';
 import Certificates from 'pages/Tests/Certificates';
 import CvBuilder from 'pages/Tests/cv/CvBuilder';
 import Big5Test from 'pages/Tests/big5/Big5Test';
@@ -102,6 +103,7 @@ const App = () => {
 							<Route path='jobs/coach' element={<CoachHome />}></Route>
 							<Route path='jobs/coach/:appId' element={<CoachReport />}></Route>
 							<Route path='full-report' element={<FullReport />}></Route>
+							<Route path='recommendations' element={<Recommendations />}></Route>
 							<Route path='certificates' element={<Certificates />}></Route>
 							<Route path='cv' element={<CvBuilder />}></Route>
 							<Route path='report' element={<ReportRoute />}></Route>

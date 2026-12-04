@@ -63,6 +63,7 @@ export interface UserResults {
 	photo?: string // data URL, small JPEG
 	cv?: any // the person's edited CV
 	progress?: Record<string, any> // unfinished tests
+	segment?: string // the person's own choice of segment (pupil, student, seeker, pro)
 }
 
 const KEY = (email: string) => `ts_results::${(email || 'guest').toLowerCase()}`
